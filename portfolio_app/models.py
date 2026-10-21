@@ -41,3 +41,14 @@ class Portfolio(models.Model):
     # So instead of "Portfolio object (1)", you will see something like "Hassan's Portfolio" for example.
     def __str__(self):
         return self.title
+
+
+class Portfolio(models.Model):
+    student = models.OneToOneField(
+        Student,
+        on_delete=models.CASCADE
+    )
+    title = models.CharField(max_length=200)
+    contact_email = models.EmailField()
+    is_active = models.BooleanField(default=True)
+    about = models.TextField(blank=True)
