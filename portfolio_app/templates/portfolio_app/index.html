@@ -1,7 +1,15 @@
 {% extends "portfolio_app/base_template.html" %}
+
 {% block content %}
-<h2>Welcome to Our Portfolio Application</h2>
-<p>
-    Explore student portfolios and projects.
-</p>
+
+<h2>Active Student Portfolios</h2>
+
+<ul>
+    {% for portfolio in active_portfolios %}
+        <il>{{ portfolio.title }}</il>
+    {% empty %}
+        <il>No active portfolios found.</il>
+    {% endfor %}
+</ul>
+
 {% endblock %}

@@ -42,7 +42,7 @@ class Portfolio(models.Model):
     def __str__(self):
         return self.title
 
-
+# Portolfio Model
 class Portfolio(models.Model):
     student = models.OneToOneField(
         Student,
@@ -52,3 +52,23 @@ class Portfolio(models.Model):
     contact_email = models.EmailField()
     is_active = models.BooleanField(default=True)
     about = models.TextField(blank=True)
+
+    def __str__(self):
+        return self.title
+
+# Project model
+class Project(models.Model):
+    # Connects each Project to one Portfolio
+    # A Portfolio can have multiple Projects
+    portfolio = models.ForeignKey(
+        Portfolio,
+        on_delete=models.CASCADE
+    )
+    # Stores the project's name
+    title = models.CharField(max_length=200)
+    # Stores the project's description
+    description = models.TextField()
+    # Displays the project's title in the admin
+
+    def __str__(self):
+        return self.title
