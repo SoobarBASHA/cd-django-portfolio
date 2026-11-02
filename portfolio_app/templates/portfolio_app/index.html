@@ -2,13 +2,36 @@
 
 {% block content %}
 
+<!-- First Section: Active Students -->
+<h2>Active Students</h2>
+
+<ul>
+    {% for student in active_students %}
+        <li>{{ student.name }}</li>
+    {% empty %}
+        <li>No active students found.</li>
+    {% endfor %}
+</ul>
+
+<!-- Second Section: Active Student Portfolios -->
 <h2>Active Student Portfolios</h2>
 
 <ul>
     {% for portfolio in active_portfolios %}
-        <il>{{ portfolio.title }}</il>
+        <li>{{ portfolio.title }}</li>
     {% empty %}
-        <il>No active portfolios found.</il>
+        <li>No active portfolios found.</li>
+    {% endfor %}
+</ul>
+
+<!-- Third Section: Active Projects in Student Portfolios -->
+<h2>Active Projects in Student Portfolios</h2>
+
+<ul>
+    {% for project in active_projects %}
+        <li>{{ project.title }}</li>
+    {% empty %}
+        <li>No active projects found.</li>
     {% endfor %}
 </ul>
 
