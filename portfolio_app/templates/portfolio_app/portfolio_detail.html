@@ -1,0 +1,53 @@
+{% extends "portfolio_app/base_template.html" %}
+
+{% block content %}
+
+<h2>{{ portfolio.title }}</h2>
+
+<p>
+    Student: {{ portfolio.student.name }}
+</p>
+
+<!-- Info about the Portfolio -->
+<h3>About</h3>
+
+{% if portfolio.about %}
+    <p>{{ portfolio.about }}</p>
+{% else %}
+    <p>No description provided.</p>
+{% endif %}
+
+<h3>Contact Information</h3>
+<p>Email: {{ portfolio.contact_email }}</p>
+
+<!-- Is the Portfolio active? -->
+<h3>Status</h3>
+
+{% if portfolio.is_active %}
+    <p>Active</p>
+{% else %}
+    <p>Inactive</p>
+{% endif %}
+
+<!-- Displays all Projects belonging to the Portfolio -->
+<h3>Projects</h3>
+
+<ul>
+    {% for project in portfolio.project_set.all %}
+        <li>
+            <strong>{{ project.title }}</strong>
+            <p>{{ project.description }}</p>
+        </li>
+    {% empty %}
+        <li>No projects have been added to this portfolio yet.</li>
+    {% endfor %}
+</ul>
+
+<!-- Back button -->
+<p>
+    <a href="{% url 'index' %}">
+        Back to Home
+    </a>
+</p>
+
+{% endblock %}

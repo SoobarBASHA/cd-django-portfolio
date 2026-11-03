@@ -18,7 +18,13 @@
 
 <ul>
     {% for portfolio in active_portfolios %}
-        <li>{{ portfolio.title }}</li>
+        <li>
+            <a href="{% url 'portfolio-detail' portfolio.pk %}">
+                {{ portfolio.title }}
+            </a>
+
+            - Student {{ portfolio.student.name }}
+        </li>
     {% empty %}
         <li>No active portfolios found.</li>
     {% endfor %}
@@ -29,7 +35,13 @@
 
 <ul>
     {% for project in active_projects %}
-        <li>{{ project.title }}</li>
+        <li>
+            {{ project.title }}
+
+            - Portfolio: {{ project.portfolio.title }}
+
+            - Student: {{ project.portfolio.student.name }}
+        </li>
     {% empty %}
         <li>No active projects found.</li>
     {% endfor %}

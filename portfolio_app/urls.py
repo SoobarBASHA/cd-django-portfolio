@@ -18,4 +18,11 @@ urlpatterns = [
         views.StudentDetailView.as_view(),
         name='student-detail'
     ),
+
+    # Displays one Portfolio using its pk
+    path(
+        'portfolios/<int:pk>/',
+        views.PortfolioDetailView.as_view(),
+        name='portfolio-detail'
+    ),
 ]
