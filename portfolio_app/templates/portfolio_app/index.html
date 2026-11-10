@@ -3,7 +3,7 @@
 {% block content %}
 
 <!-- First Section: Active Students -->
-<h2>Active Students</h2>
+<h2>All Students</h2>
 
 <ul>
     {% for student in active_students %}
@@ -13,37 +13,50 @@
     {% endfor %}
 </ul>
 
+
 <!-- Second Section: Active Student Portfolios -->
 <h2>Active Student Portfolios</h2>
 
 <ul>
     {% for portfolio in active_portfolios %}
         <li>
+            <!-- Link to the Portfolio's detail page -->
             <a href="{% url 'portfolio-detail' portfolio.pk %}">
                 {{ portfolio.title }}
             </a>
 
-            - Student {{ portfolio.student.name }}
+            - Student: {{ portfolio.student.name }}
         </li>
     {% empty %}
         <li>No active portfolios found.</li>
     {% endfor %}
 </ul>
 
+
 <!-- Third Section: Active Projects in Student Portfolios -->
 <h2>Active Projects in Student Portfolios</h2>
 
 <ul>
-    {% for project in active_projects %}
+    {% for portfolio in active_portfolios %}
         <li>
-            {{ project.title }}
+            <!-- Display Portfolio title and Student name -->
+            <a href="{% url 'portfolio-detail' portfolio.pk %}">
+                {{ portfolio.title }}
+            </a>
 
-            - Portfolio: {{ project.portfolio.title }}
+            - {{ portfolio.student.name }}
 
-            - Student: {{ project.portfolio.student.name }}
+            <!-- List of this particular Portfolio's Projects -->
+            <ul>
+                {% for project in portfolio.project_set.all %}
+                    <li>{{ project.title }}</li>
+                {% empty %}
+                    <li>No projects added yet.</li>
+                {% endfor %}
+            </ul>
         </li>
     {% empty %}
-        <li>No active projects found.</li>
+        <li>No active portfolios found.</li>
     {% endfor %}
 </ul>
 

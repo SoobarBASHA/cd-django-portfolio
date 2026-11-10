@@ -1,19 +1,108 @@
-/* Targets the entire webpage*/
+* {
+    box-sizing: border-box;
+}
+
+/* Sets background to black and text to white */
 body {
-    background-color: #f5f5f5;
-    color: #222222;
-    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
-/* Changes the h1 color */
-h1 {
-    color: #1b365d;
+.page-width {
+    max-width: none;
+    margin: 0;
+    padding: 0 24px;
 }
 
+.site-header {
+    padding: 30px 0 20px;
+}
+
+/* Main website title */
+.site-header h1 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* A small desc below the title */
+.subtitle {
+    margin: 4px 0 14px;
+    color: #AAAAAA;
+    font-size: 14px;
+}
+
+/* Nav links are side by side*/
+.site-nav {
+    display: flex;
+    gap: 24px;
+    font-size: 15px;
+}
+
+main.page-width {
+    padding-top: 24px;
+    padding-bottom: 48px;
+}
+
+/* Spacing between sections */
+.directory-section {
+    margin-bottom: 36px;
+}
+
+/* Section headings are whtie */
 h2 {
-    color: #444444;
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 14px;
 }
 
+/* Smaller headings are white */
 h3 {
-    color: #333333;
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* Removes default indentation */
+.directory-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Adds space between records */
+.directory-item {
+    padding: 8px 0;
+}
+
+/* Main title of each record */
+.item-name {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Links are yellow */
+a,
+a:visited {
+    color: #FFD700;
+    text-decoration: none;
+}
+
+/* Underlines links when mouse hovers over */
+a:hover {
+    color: #FFE65C;
+    text-decoration: underline;
+}
+
+/* Makes keyboard navigation visible */
+a:focus-visible {
+    outline: 2px solid #FFD700;
+    outline-offset: 3px;
 }

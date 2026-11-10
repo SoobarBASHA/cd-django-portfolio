@@ -29,25 +29,46 @@
     <p>Inactive</p>
 {% endif %}
 
-<!-- Displays all Projects belonging to the Portfolio -->
+<!-- Display all Projects belonging to the selected Portfolio. -->
 <h3>Projects</h3>
 
+<!-- Link to create an additional Project. -->
+<p>
+    <a href="{% url 'project-create' %}">
+        Add Project
+    </a>
+</p>
+
 <ul>
+    <!-- Retrieve all Projects associated with this Portfolio. -->
     {% for project in portfolio.project_set.all %}
+
         <li>
+            <!-- Display the Project's title. -->
             <strong>{{ project.title }}</strong>
+
+            <!-- Display the Project's description. -->
             <p>{{ project.description }}</p>
+
+            <!-- Actions for this specific Project. -->
+            <p>
+                <a href="{% url 'project-update' project.pk %}">
+                    Update
+                </a>
+            </p>
+            
+            <p>
+                <a href="{% url 'project-delete' project.pk %}">
+                    Delete
+                </a>
+            </p>
         </li>
+
+    <!-- Show this when the Portfolio has no Projects. -->
     {% empty %}
         <li>No projects have been added to this portfolio yet.</li>
     {% endfor %}
 </ul>
 
-<!-- Back button -->
-<p>
-    <a href="{% url 'index' %}">
-        Back to Home
-    </a>
-</p>
 
 {% endblock %}

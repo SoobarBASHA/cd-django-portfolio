@@ -1,0 +1,36 @@
+{% extends "portfolio_app/base_template.html" %}
+
+{% block content %}
+
+{% if object %}
+    <h2>Update Project</h2>
+{% else %}
+    <h2>Add Project</h2>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        {% if object %}
+            Save Changes
+        {% else %}
+            Save Project
+        {% endif %}
+    </button>
+</form>
+
+<p>
+    {% if object %}
+        <a href="{% url 'portfolio-detail' object.portfolio.pk %}">
+            Cancel
+        </a>
+    {% else %}
+        <a href="{% url 'index' %}">
+            Cancel
+        </a>
+    {% endif %}
+</p>
+
+{% endblock %}

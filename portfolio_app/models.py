@@ -1,4 +1,12 @@
 from django.db import models
+from django.core.exceptions import ValidationError
+
+def validate_msu_email(value):
+    # Automatically converts to lowercase and ends email with "@msudenver.edu"
+    if not value.lower().endswith("@msudenver.edu"):
+        raise ValidationError(
+            "Please enter a valid MSU Denver email"
+        )
 
 class Student(models.Model):
     MAJOR = (
@@ -12,7 +20,10 @@ class Student(models.Model):
     )
 
     name = models.CharField(max_length=200)
-    email = models.EmailField("MSU Email")
+    email = models.EmailField(
+        "MSU Email",
+        validators=[validate_msu_email]
+        )
     major = models.CharField(max_length=200, choices=MAJOR, blank=True)
 
     def __str__(self):

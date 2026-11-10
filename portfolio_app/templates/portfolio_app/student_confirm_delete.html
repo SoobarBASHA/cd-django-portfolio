@@ -1,0 +1,29 @@
+{% extends "portfolio_app/base_template.html" %}
+
+{% block content %}
+
+<h2>Delete Student</h2>
+
+<p>
+    Are you sure you want to delete {{ object.name }}?
+</p>
+
+<!-- Warning that explains the consequences of deletion -->
+<p>
+    This action will also delete this student's portfolio and any projects associated with that portfolio.
+</p>
+
+<!-- Button to confirm deletion -->
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">
+        Confirm Delete
+    </button>
+</form>
+
+<!-- Button to cancel deletion -->
+<a href="{% url 'student-detail' object.pk %}">
+    Cancel
+</a>
+
+{% endblock %}

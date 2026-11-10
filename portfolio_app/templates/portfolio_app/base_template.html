@@ -1,4 +1,4 @@
-{% load static %}
+<!-- {% load static %} -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -8,15 +8,29 @@
         content="width=device-width, initial-scale=1">
     <title>Portfolio Home Page</title>
 
-    <!-- Loads CSS file -->
-    <link rel="stylesheet" href="{% static 'portfolio_app/style.css' %}">
+    <!-- Loads CSS file 
+    <link rel="stylesheet"
+          href="{% static 'portfolio_app/style.css' %}?v=3"> -->
 </head>
 <body>
-    <header>
-        <h1>Computer Science Portfolios</h1>
+    <header class="site-header">
+        <div class="page-width">
+            <h1>Computer Science Portfolios</h1>
+            <ul>
+                <!-- Nav links -->
+                <nav class="site-nav">
+                    <li>
+                        <a href="{% url 'index' %}">Home</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'student-list' %}">Students</a>
+                    </li>
+                </nav>
+            </ul>
+        </div>
     </header>
 
-    <main>
+    <main class="page-width">
         {% block content %}
         {% endblock %}
     </main>
